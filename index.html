@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Round Tower Planner for Minecraft | Printable Block Grids</title>
+<meta name="description" content="Plan a round Minecraft tower with a centered entrance. Choose a diameter, count wall blocks and stacks, and print a numbered foundation grid.">
+<link rel="canonical" href="https://real-tarun.github.io/round-tower-planner/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ea;color:#183e36;font:16px/1.55 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:22px clamp(14px,4vw,42px)}
+header,footer,.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid #bbc8bb}.brand{display:flex;align-items:center;gap:10px;font:700 14px monospace;letter-spacing:1px}
+a{color:#166351;text-underline-offset:3px}button{background:#144a3c;color:white;font:inherit;font-weight:650;border:0;cursor:pointer;padding:10px 16px;border-radius:8px}button:hover{background:#206553}
+h1{font-size:clamp(33px,6vw,56px);line-height:1.07;letter-spacing:-.05em;margin:28px 0 8px}p{margin:0 0 17px}h2{font-size:21px;letter-spacing:-.03em;margin:0 0 14px}
+.layout{display:grid;grid-template-columns: minmax(0,1.5fr) minmax(290px,1fr);gap:18px;margin:24px 0}
+figure,aside{margin:0;background:#fffef9;border:1px solid #c7d2c6;border-radius:16px;padding:clamp(12px,2.3vw,25px)}
+.bar,figcaption{font:700 13px monospace}#grid{display:block;width:100%;max-width:460px;margin:10px auto}
+figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}i{display:inline-block;width:12px;height:12px;background:#24614e;vertical-align:-1px;margin-right:5px}.gold{background:#f2ad35}.center{background:#a8d4c2}
+label{font-weight:600}output{font:bold 18px monospace}input{accent-color:#17654e}input[type=range]{width:100%;margin:8px 0 17px;cursor:pointer}input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px}
+.summary{background:#123f35;color:#fcfcf3;padding:20px;border-radius:12px;margin:20px 0 12px}.summary strong{display:block;font-size:44px;letter-spacing:-.04em;line-height:1.2;color:#ffca64}.summary small{font:700 13px monospace;letter-spacing:1px}
+#math{font:15px/1.6 monospace}aside p{font-size:14px;margin-bottom:6px}article{max-width:735px;margin:30px 0}li{margin:8px 0}ol{padding-left:21px}footer{border-top:1px solid #bbc8bb;padding:18px 0;font-size:13px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}aside{grid-row:1}.summary{margin-top:12px;padding:14px}.summary strong{font-size:32px}.brand{font-size:12px}button{font-size:14px;padding:10px}}
+@media print{body{background:white;font-size:12px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}button,input,footer{display:none}.layout{grid-template-columns:3fr 2fr;gap:8px}aside{grid-row:auto}.summary{background:white;padding:0;color:black}.summary strong{color:black}h1{font-size:30px}article{margin:10px 0}figure,aside{padding:10px}.row{margin:12px 0}#grid{max-height:420px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#195542" d="M2 1h7v6h5V1h6v6h5V1h7v13h-3v17h4v4H1v-4h4V14H2z"/><path fill="#ffc34a" d="M14 35V23h6v12zM14 11h6v6h-6z"/></svg>BUILDER'S FIELD NOTES</div><button type="button" onclick="window.print()">Print / Save PDF</button></header>
+<h1>Round tower planner</h1>
+<p>Draw a Minecraft tower one layer at a time. Each square is one block.</p>
+<noscript>Enable JavaScript for custom sizes, or use the 13-block blueprint in the <a href="https://github.com/Real-Tarun/round-tower-planner">project guide</a>.</noscript>
+<div class="layout">
+<figure><div class="bar"><span>↑ NORTH</span><span id="size"></span></div>
+<svg id="grid" role="img" aria-label="Numbered foundation plan looking down from above"></svg>
+<figcaption><span><i></i>Wall</span><span id="legend"><i class="gold"></i>Door gap</span><span><i class="center"></i>Center</span></figcaption></figure>
+<aside>
+<h2>Dimensions</h2>
+<div class="row"><label for="diameter">Diameter</label><output id="widthLabel" for="diameter"></output></div>
+<input id="diameter" type="range" min="7" max="31" step="2" value="13">
+<div class="row"><label for="height">Wall height</label><output id="heightLabel" for="height"></output></div>
+<input id="height" type="range" min="2" max="64" value="10">
+<label><input type="checkbox" checked id="door"><span id="doorLabel">Leave a 1 × 2 doorway</span></label>
+<div aria-live="polite"><div class="summary"><small>WALL BLOCKS</small><strong id="total"></strong><div id="stacks"></div></div>
+<p id="math"></p><p id="anchor"></p></div>
+<p>One-block-thick walls. Stacks hold 64 blocks. Floors, windows, roof and door item are excluded.</p>
+</aside></div>
+<article>
+<h2>How to lay out the tower</h2>
+<ol>
+<li id="axes">Mark the center and the four compass points.</li>
+<li>Start at the north edge. Read the numbered rows from top to bottom, placing only the dark green blocks. Check that the left and right sides mirror each other before building upward.</li>
+<li id="layers">Repeat the outline for each wall layer.</li>
+</ol>
+<p><b>Planning windows?</b> Four separate 1 × 2 windows replace eight wall blocks. With the default 13-wide, 10-high tower and doorway, that leaves 350 wall blocks.</p>
+<p>For an even diameter or thicker wall, use the <a href="https://mcblocklab.com/tools/circle-generator/">MCBlockLab Circle Generator</a>. I also wrote a <a href="https://mcblocklab.com/guides/round-towers/">guide to centering a tower entrance</a>.</p>
+</article>
+<footer><span>By <a href="https://github.com/Real-Tarun">Real-Tarun</a>, creator of MCBlockLab</span><a href="https://github.com/Real-Tarun/round-tower-planner">Source &amp; offline copy</a></footer>
+<small>Unofficial Minecraft fan project. Not approved by or associated with Mojang or Microsoft.</small>
+</main>
+<script>
+const el = id => document.getElementById(id);
+function draw() {
+  const d = Number(el('diameter').value), h = Number(el('height').value);
+  const door = el('door').checked, mid = (d - 1) / 2;
+  const inside = (x,y) => Math.hypot(x-mid,y-mid) <= d/2;
+  const grid = el('grid');
+  grid.setAttribute('viewBox', '0 0 '+(d+1)+' '+(d+1));
+  let svg='', count=0;
+  for(let i=1;i<=d;i++){
+    svg += '<g font-family="monospace" font-size=".58" text-anchor="middle" fill="#41685a"><text x="'+(i+.5)+'" y=".76">'+i+'</text><text x=".5" y="'+(i+.7)+'">'+i+'</text></g>';
+  }
+  for(let y=0;y<d;y++) for(let x=0;x<d;x++){
+    const wall = inside(x,y) && [[0,1],[0,-1],[1,0],[-1,0]].some(([a,b])=>!inside(x+a,y+b));
+    if(wall) count++;
+    const gap=door && y===0 && x===mid;
+    const color=gap?'#f2ad35':wall?'#24614e':x===mid&&y===mid?'#a8d4c2':'#f5f6ee';
+    svg+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="1" height="1" fill="'+color+'" stroke="#c7d2c6" stroke-width=".04"/>';
+  }
+  grid.innerHTML=svg;
+  const total=count*h-(door?2:0), full=Math.floor(total/64), rest=total%64;
+  el('widthLabel').value=d+' blocks';
+  el('heightLabel').value=h+' layers';
+  el('size').textContent=d+' × '+d+' GRID';
+  el('legend').hidden=!door;
+  el('doorLabel').textContent=door?'Leave a 1 × 2 doorway':'Add a 1 × 2 doorway';
+  el('total').textContent=total.toLocaleString('en-US');
+  el('stacks').textContent=full+' full stack'+(full===1?'':'s')+' + '+rest+' extra';
+  el('math').textContent=count+' per layer × '+h+(door?' − 2 for the door':'')+' = '+total;
+  el('anchor').textContent='Center at row '+(mid+1)+', column '+(mid+1)+'.'+(door?' Door at row 1, column '+(mid+1)+'.':' Closed wall.');
+  el('axes').textContent='Mark the center with a temporary block. Count '+mid+' blocks north, south, east and west to mark the outer edge.';
+  el('layers').textContent=door?'Leave the gold square empty on the first two layers.'+(h>2?' Fill it with a wall block on every layer from 3 through '+h+'.':''):'Repeat the complete ring for all '+h+' layers.';
+}
+document.querySelectorAll('input').forEach(input=>input.addEventListener('input',draw));
+draw();
+</script>
+</body>
+</html>
